@@ -1,0 +1,20 @@
+# This is for later usage outside of the DevPod Enviroment 
+services:
+  omnetpp:
+    container_name: omnetpp
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    # networks:
+    #   omnetpp_net:
+    #     ipv4_address: 172.100.254.31 # Ist nur für den Container, aber im Container werden weitere IP-Adressen konfiguriert
+    volumes:
+      - ./models:/root/models
+      - ./:/root/workspace:cached
+
+# networks:
+#   omnetpp_net:
+#     ipam:
+#       driver: default
+#       config:
+#         - subnet: "172.100.0.0/16"

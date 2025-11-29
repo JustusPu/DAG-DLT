@@ -1,0 +1,9 @@
+services:
+  omnetpp:
+    build: 
+      context: ./Simulation
+      dockerfile: Dockerfile
+    container_name: omnetpp
+    volumes:
+      - ./Simulation/models:/root/models
+      - ./Simulation/:/root/workspace:cached

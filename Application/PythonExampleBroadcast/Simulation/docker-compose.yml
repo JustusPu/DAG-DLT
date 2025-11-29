@@ -1,0 +1,89 @@
+services:
+  node-1:
+    container_name: node-1
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    networks:
+      node-1-net:
+        ipv4_address: 172.100.1.31
+    # ports:
+    #   - "5001:5000/tcp"
+    # command:
+      # - "--peers=172.100.2.31:5000,172.100.3.31:5000,172.100.4.31:5000"
+      # - "--port=5000"
+
+  node-2:
+    container_name: node-2
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    # depends_on:
+    #   node-1:
+    #     condition: service_started
+    networks:
+      node-2-net:
+        ipv4_address: 172.100.2.31
+    # ports:
+    #   - "5002:5000/tcp"
+    # command:
+      # - "--peers=172.100.1.31:5000,172.100.3.31:5000,172.100.4.31:5000"
+      # - "--port=5000"
+
+  node-3:
+    container_name: node-3
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    # depends_on:
+    #   node-1:
+    #     condition: service_started
+    networks:
+      node-3-net:
+        ipv4_address: 172.100.3.31
+    # ports:
+    #   - "5003:5000/tcp"
+    # command:
+      # - "--peers=172.100.1.31:5000,172.100.2.31:5000,172.100.4.31:5000"
+      # - "--port=5000"
+
+  node-4:
+    container_name: node-4
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    # depends_on:
+    #   node-1:
+    #     condition: service_started
+    networks:
+      node-4-net:
+        ipv4_address: 172.100.4.31
+    # ports:
+    #   - "5004:5000/tcp"
+    # command:
+      # - "--peers=172.100.1.31:5000,172.100.2.31:5000,172.100.3.31:5000"
+      # - "--port=5000"
+
+networks:
+  node-1-net:
+    ipam:
+      driver: default
+      config:
+        - subnet: "172.100.1.0/24"
+  node-2-net:
+    ipam:
+      driver: default
+      config:
+        - subnet: "172.100.2.0/24"
+  node-3-net:
+    ipam:
+      driver: default
+      config:
+        - subnet: "172.100.3.0/24"
+  node-4-net:
+    ipam:
+      driver: default
+      config:
+        - subnet: "172.100.4.0/24"
+  # omnetpp_net:
+    # external: true
